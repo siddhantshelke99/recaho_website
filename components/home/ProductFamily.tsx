@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
 import { ProductVisual } from "@/components/visuals/SimpleMock";
 import { getProduct } from "@/data/catalogue";
@@ -73,48 +74,57 @@ export function ProductFamily() {
         </div>
 
         <div className="mt-6 overflow-hidden rounded-[26px] border border-line bg-sand">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="flex flex-col justify-center border-b border-line p-6 sm:p-9 lg:border-b-0 lg:border-r">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-brand">
-                0{active + 1} / 0{family.length} · {entry.meta}
-              </p>
-              <h3 className="mt-2 font-display text-[1.7rem] font-bold leading-tight text-ink">{product.h1}</h3>
-              <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-body">{product.tagline}</p>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={product.slug}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="grid lg:grid-cols-[0.9fr_1.1fr]"
+            >
+              <div className="flex flex-col justify-center border-b border-line p-6 sm:p-9 lg:border-b-0 lg:border-r">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-brand">
+                  0{active + 1} / 0{family.length} · {entry.meta}
+                </p>
+                <h3 className="mt-2 font-display text-[1.7rem] font-bold leading-tight text-ink">{product.h1}</h3>
+                <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-body">{product.tagline}</p>
 
-              <ul className="mt-5 space-y-2.5">
-                {product.benefits.slice(0, 3).map((benefit) => (
-                  <li key={benefit.title} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white">
-                      <Check className="size-3 text-brand" aria-hidden />
-                    </span>
-                    <span className="text-[0.87rem] leading-relaxed text-ink-700">
-                      <strong className="font-semibold text-ink">{benefit.title}.</strong> {benefit.description}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-5 space-y-2.5">
+                  {product.benefits.slice(0, 3).map((benefit) => (
+                    <li key={benefit.title} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white">
+                        <Check className="size-3 text-brand" aria-hidden />
+                      </span>
+                      <span className="text-[0.87rem] leading-relaxed text-ink-700">
+                        <strong className="font-semibold text-ink">{benefit.title}.</strong> {benefit.description}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:bg-brand-600"
-                >
-                  Explore {product.navName}
-                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </Link>
-                <Link href="/book-demo" className="text-[0.84rem] font-semibold text-ink hover:text-brand">
-                  See it in a demo
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/products/${product.slug}`}
+                    className="group inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:bg-brand-600"
+                  >
+                    Explore {product.navName}
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </Link>
+                  <Link href="/book-demo" className="text-[0.84rem] font-semibold text-ink hover:text-brand">
+                    See it in a demo
+                  </Link>
+                </div>
               </div>
-            </div>
 
-            <div className="relative flex items-center justify-center p-5 sm:p-8">
-              <div aria-hidden className="absolute inset-0 grid-lines opacity-40" />
-              <div className="relative w-full">
-                <ProductVisual visual={product.visual} />
+              <div className="relative flex items-center justify-center p-5 sm:p-8">
+                <div aria-hidden className="absolute inset-0 grid-lines opacity-40" />
+                <div className="relative w-full">
+                  <ProductVisual visual={product.visual} />
+                </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </Container>
     </Section>

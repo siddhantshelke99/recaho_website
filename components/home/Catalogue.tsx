@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, BookOpen, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
 import { cn } from "@/lib/utils";
 
@@ -139,39 +140,49 @@ export function Catalogue() {
             </div>
 
             <div className="p-5 sm:p-7">
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-5">
-                <div>
-                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-brand">
-                    Chapter {chapter.index}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-[1.35rem] font-bold text-ink">{chapter.heading}</h3>
-                  <p className="mt-1.5 max-w-xl text-[0.87rem] leading-relaxed text-body">{chapter.blurb}</p>
-                </div>
-              </div>
-
-              <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                {chapter.items.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="group flex flex-col rounded-xl border border-line bg-white p-4 transition-colors hover:border-brand/25 hover:bg-sand/70"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-display text-[0.95rem] font-bold text-ink group-hover:text-brand">{item.name}</p>
-                      <ArrowRight
-                        className="size-3.5 -translate-x-1 text-line-strong opacity-0 transition-all group-hover:translate-x-0 group-hover:text-brand group-hover:opacity-100"
-                        aria-hidden
-                      />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={chapter.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                >
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-5">
+                    <div>
+                      <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-brand">
+                        Chapter {chapter.index}
+                      </p>
+                      <h3 className="mt-1.5 font-display text-[1.35rem] font-bold text-ink">{chapter.heading}</h3>
+                      <p className="mt-1.5 max-w-xl text-[0.87rem] leading-relaxed text-body">{chapter.blurb}</p>
                     </div>
-                    <p className="mt-1 text-[0.78rem] leading-relaxed text-muted">{item.body}</p>
-                  </Link>
-                ))}
-              </div>
+                  </div>
 
-              <p className="mt-4 flex items-center gap-2 text-[0.74rem] text-muted">
-                <Check className="size-3.5 text-success" aria-hidden />
-                Connected by default: every module reads and writes the same order, stock and guest record.
-              </p>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    {chapter.items.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="group flex flex-col rounded-xl border border-line bg-white p-4 transition-all hover:border-brand/25 hover:bg-sand/70 hover:shadow-sm"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="font-display text-[0.95rem] font-bold text-ink group-hover:text-brand">{item.name}</p>
+                          <ArrowRight
+                            className="size-3.5 -translate-x-1 text-line-strong opacity-0 transition-all group-hover:translate-x-0 group-hover:text-brand group-hover:opacity-100"
+                            aria-hidden
+                          />
+                        </div>
+                        <p className="mt-1 text-[0.78rem] leading-relaxed text-muted">{item.body}</p>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <p className="mt-4 flex items-center gap-2 text-[0.74rem] text-muted">
+                    <Check className="size-3.5 text-success" aria-hidden />
+                    Connected by default: every module reads and writes the same order, stock and guest record.
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>

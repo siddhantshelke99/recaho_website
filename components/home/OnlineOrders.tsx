@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Radio } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
 import { cn } from "@/lib/utils";
 
@@ -133,30 +134,39 @@ export function OnlineOrders() {
               </div>
 
               <ul className="divide-y divide-line">
-                {visible.map((order) => (
-                  <li key={order.id} className="flex items-center gap-3 px-4 py-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-50 font-display text-[0.6rem] font-bold text-brand">
-                      {order.channel.slice(0, 2).toUpperCase()}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[0.76rem] font-semibold text-ink">
-                        #{order.id} · {order.channel}
-                      </p>
-                      <p className="truncate text-[0.66rem] text-muted">{order.items}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[0.74rem] font-semibold text-ink">{order.value}</p>
-                      <span
-                        className={cn(
-                          "mt-0.5 inline-flex rounded-full px-1.5 py-0.5 text-[0.54rem] font-semibold",
-                          stateTone[order.state],
-                        )}
-                      >
-                        {order.state}
+                <AnimatePresence mode="popLayout">
+                  {visible.map((order) => (
+                    <motion.li
+                      key={order.id}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center gap-3 px-4 py-3"
+                    >
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-50 font-display text-[0.6rem] font-bold text-brand">
+                        {order.channel.slice(0, 2).toUpperCase()}
                       </span>
-                    </div>
-                  </li>
-                ))}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[0.76rem] font-semibold text-ink">
+                          #{order.id} · {order.channel}
+                        </p>
+                        <p className="truncate text-[0.66rem] text-muted">{order.items}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[0.74rem] font-semibold text-ink">{order.value}</p>
+                        <span
+                          className={cn(
+                            "mt-0.5 inline-flex rounded-full px-1.5 py-0.5 text-[0.54rem] font-semibold",
+                            stateTone[order.state],
+                          )}
+                        >
+                          {order.state}
+                        </span>
+                      </div>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
               </ul>
 
               <div className="flex items-center justify-between border-t border-line bg-sand/60 px-4 py-2.5">

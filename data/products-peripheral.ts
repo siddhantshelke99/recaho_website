@@ -261,4 +261,57 @@ export const peripheralProducts: Product[] = [
     related: ["kitchen-display-system", "pos", "recaho-mind", "inventory-management"],
     ctaHeading: "Measure and improve kitchen speed",
   },
+  {
+    slug: "captain-app",
+    name: "Captain & Waiter App",
+    navName: "Captain App",
+    category: "peripheral",
+    visual: "captain",
+    eyebrow: "Floor mobility",
+    h1: "Table-side Captain App for rapid order taking and faster turnover",
+    tagline:
+      "Waiters take orders, suggest chef upsells, and route tickets straight to the kitchen display on lightweight Android smartphones or handheld terminals.",
+    metaTitle: "Restaurant Captain App | Mobile Order Taking Software",
+    metaDescription:
+      "Recaho Captain App lets restaurant waitstaff take orders table-side, customize modifiers, fire KOTs to kitchen printers, and print bills on mobile internet.",
+    keywords: ["captain app restaurant", "waiter ordering app", "table side ordering handheld", "mobile KOT billing"],
+    heroPoints: ["Works on any Android phone or handheld terminal", "Runs on 4G/5G mobile internet — no expensive Wi-Fi setup", "Instant KOT dispatch to kitchen and bar stations"],
+    overview: {
+      heading: "Faster orders, happier guests, and higher table turnover",
+      body: [
+        "In a busy dining room, waiters running back and forth between tables and fixed POS terminals wastes critical minutes and causes service delays. With the Recaho Captain App, waitstaff carry the full menu, seat allocation, and modifier choices right in their pocket.",
+        "Orders are entered directly at the table, automatically prompting the server with upsell options, wine pairings, and customer dietary preferences. Once confirmed, tickets fire instantly to the relevant kitchen and bar stations.",
+      ],
+    },
+    benefits: [
+      { icon: "zap", title: "Eliminate counter lines", description: "Captains punch orders directly at the table without queueing at billing counters." },
+      { icon: "cart", title: "Smart upsell prompts", description: "Automated prompts recommend starters, beverage pairings, and chef specials." },
+      { icon: "list", title: "Zero order errors", description: "Clear modifier, spice-level, and allergy tags avoid kitchen misunderstandings." },
+      { icon: "monitor", title: "No expensive Wi-Fi", description: "Designed to operate over 4G/5G mobile data with offline resilience." },
+    ],
+    features: [
+      { title: "Visual table layout", description: "Interactive table plan showing vacant, occupied, billed, and reserved status in real time." },
+      { title: "Seat-wise item assignment", description: "Tag dishes to individual chair positions for seamless split billing." },
+      { title: "One-tap modifier selection", description: "Quickly select cooking preferences, extra toppings, and spice levels." },
+      { title: "Chef special highlights", description: "Dynamic badges highlighting high-margin dishes and today's kitchen specials." },
+      { title: "Instant KOT firing", description: "Send tickets straight to kitchen display screens (KDS) and thermal printers." },
+      { title: "Table-side billing & payment", description: "Print test bills, apply discounts, and accept digital QR payments right at the table." },
+      { title: "Captain performance tracking", description: "Track average table turn times and sales volume per server to reward top performers." },
+      { title: "Multi-language menu support", description: "Support bilingual or multilingual staff with switchable language interfaces." },
+    ],
+    howItWorks: [
+      { title: "Captain approaches table", description: "Select the active table from the floor map on the handheld device." },
+      { title: "Punch items with notes", description: "Add dishes, custom notes, and seat assignments in a few quick taps." },
+      { title: "Fire to kitchen", description: "Tap confirm to fire the KOT instantly to kitchen stations and the central POS." },
+      { title: "Settle and turn", description: "Generate the bill and take payment table-side to quickly free the table for the next party." },
+    ],
+    faqs: [
+      { question: "Can the Captain App run on waiters' personal Android phones?", answer: "Yes. The app runs smoothly on any budget or mid-range Android phone (version 8.0+) as well as dedicated rugged handheld POS devices." },
+      { question: "Does it require high-speed Wi-Fi across the restaurant?", answer: "No. Unlike legacy systems that require enterprise-grade Wi-Fi routers across the dining floor, Recaho Captain App operates reliably over standard 4G/5G mobile internet." },
+      { question: "Can captains void items or apply discounts?", answer: "Permissions are strictly controlled by supervisor roles. Voids, complimentary items, and custom discounts require manager PIN authorization." },
+      { question: "How does it sync with the main billing counter?", answer: "All handheld devices sync continuously with the central Recaho POS. Any captain, cashier, or manager sees the same real-time table status." },
+    ],
+    related: ["pos", "kitchen-display-system", "table-reservation", "kot-performance-dashboard"],
+    ctaHeading: "Empower your floor staff with the Captain App",
+  },
 ];

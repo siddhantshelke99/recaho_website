@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { ArrowUpRight, Facebook, Globe2, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { footerColumns } from "@/data/navigation";
+import { whereWeAreGlobal, whereWeAreIndia } from "@/data/locations";
 import { site } from "@/lib/site";
 
 const socialLinks = [
@@ -50,7 +52,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-6">
             {footerColumns.map((column) => (
               <div key={column.title}>
                 <p className="font-display text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink">
@@ -141,6 +143,64 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Where We Are Now — city and country directory, same order as recaho.com */}
+        <section aria-labelledby="where-we-are" className="mt-10 border-t border-line pt-9">
+          <h2
+            id="where-we-are"
+            className="flex items-center gap-2 font-display text-[1.05rem] font-bold text-ink"
+          >
+            <Globe2 className="size-4 text-brand" aria-hidden /> Where We Are Now
+          </h2>
+
+          <div className="mt-5 space-y-5">
+            <div>
+              <h3 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-ink">
+                India <span aria-hidden>🇮🇳</span>
+              </h3>
+              <p className="mt-2 text-[0.78rem] leading-[1.9] text-body">
+                {whereWeAreIndia.map((city, index) => (
+                  <Fragment key={city.slug}>
+                    <Link
+                      href={`/locations/${city.slug}`}
+                      className="transition-colors hover:text-brand hover:underline"
+                    >
+                      {city.label}
+                    </Link>
+                    {index < whereWeAreIndia.length - 1 ? (
+                      <span aria-hidden className="mx-1.5 text-line-strong">
+                        |
+                      </span>
+                    ) : null}
+                  </Fragment>
+                ))}
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-display text-[0.78rem] font-bold uppercase tracking-[0.14em] text-ink">
+                Global <span aria-hidden>🌐</span>
+              </h3>
+              <p className="mt-2 text-[0.78rem] leading-[1.9] text-body">
+                {whereWeAreGlobal.map((country, index) => (
+                  <Fragment key={country.slug}>
+                    <Link
+                      href={`/locations/${country.slug}`}
+                      className="transition-colors hover:text-brand hover:underline"
+                    >
+                      {country.label}
+                    </Link>
+                    {index < whereWeAreGlobal.length - 1 ? (
+                      <span aria-hidden className="mx-1.5 text-line-strong">
+                        |
+                      </span>
+                    ) : null}
+                  </Fragment>
+                ))}
+              </p>
+            </div>
+          </div>
+        </section>
+
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 text-[0.76rem] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved. Recaho is a registered brand of{" "}
@@ -148,9 +208,10 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {[
-              { label: "Privacy policy", href: site.links.privacy },
-              { label: "Terms of use", href: site.links.terms },
-              { label: "Refund policy", href: site.links.refund },
+              { label: "Privacy policy", href: "/privacy-policy" },
+              { label: "Terms of use", href: "/terms-and-conditions" },
+              { label: "Refund policy", href: "/refund-policy" },
+              { label: "Shipping policy", href: "/shipping-policy" },
               { label: "Sitemap", href: "/sitemap.xml" },
             ].map((link) => (
               <li key={link.label}>

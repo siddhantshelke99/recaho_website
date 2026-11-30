@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Globe2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
 import { cn } from "@/lib/utils";
 
@@ -82,13 +83,21 @@ export function GlobalPresence() {
               )}
             </div>
 
-            <Link
-              href="/contact"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:bg-ink-800"
-            >
-              Talk to us about your market
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/locations"
+                className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-semibold text-white transition-colors hover:bg-ink-800"
+              >
+                Explore all 80+ locations
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-[0.84rem] font-medium text-ink-700 hover:text-brand"
+              >
+                Talk about your market
+              </Link>
+            </div>
           </div>
 
           <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_60px_-50px_rgba(20,22,26,0.55)]">
@@ -125,29 +134,35 @@ export function GlobalPresence() {
             </div>
 
             <ul className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0">
-              {visible.map((city, index) => (
-                <li
-                  key={city.city}
-                  className={cn(
-                    "flex items-center justify-between gap-2 px-4 py-3",
-                    index % 2 === 0 ? "sm:border-r sm:border-line" : "",
-                    index < visible.length - 2 ? "sm:border-b sm:border-line" : "",
-                  )}
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
-                    <div className="min-w-0">
-                      <p className="truncate text-[0.8rem] font-semibold text-ink">{city.city}</p>
-                      <p className="truncate text-[0.64rem] text-muted">
-                        {city.country} · billing in {city.currency}
-                      </p>
+              <AnimatePresence mode="popLayout">
+                {visible.map((city, index) => (
+                  <motion.li
+                    key={city.city}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.18 }}
+                    className={cn(
+                      "flex items-center justify-between gap-2 px-4 py-3",
+                      index % 2 === 0 ? "sm:border-r sm:border-line" : "",
+                      index < visible.length - 2 ? "sm:border-b sm:border-line" : "",
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+                      <div className="min-w-0">
+                        <p className="truncate text-[0.8rem] font-semibold text-ink">{city.city}</p>
+                        <p className="truncate text-[0.64rem] text-muted">
+                          {city.country} · billing in {city.currency}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <p className="shrink-0 font-display text-[0.78rem] font-bold tabular-nums text-ink-700">
-                    {now ? timeIn(city.tz, now) : "--:--"}
-                  </p>
-                </li>
-              ))}
+                    <p className="shrink-0 font-display text-[0.78rem] font-bold tabular-nums text-ink-700">
+                      {now ? timeIn(city.tz, now) : "--:--"}
+                    </p>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ul>
 
             <div className="border-t border-line bg-sand/60 px-5 py-3">

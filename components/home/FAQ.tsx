@@ -28,6 +28,9 @@ export function FAQ() {
                 <ButtonLink href="/contact" size="sm" className="w-full">
                   Contact sales
                 </ButtonLink>
+                <ButtonLink href="/faq" variant="secondary" size="sm" className="w-full">
+                  View full FAQ center
+                </ButtonLink>
                 <a
                   href={`tel:${site.phones[0].replace(/\s/g, "")}`}
                   className="inline-flex items-center justify-center gap-2 py-1.5 text-[0.8rem] font-medium text-ink-700 hover:text-brand"

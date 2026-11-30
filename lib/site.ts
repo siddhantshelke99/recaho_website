@@ -26,16 +26,19 @@ export const site = {
     x: "https://x.com/RecahoD34094",
     youtube: "https://www.youtube.com/channel/UC4cI5WvkXGY4sT6RWqlO5mg",
   },
-  /** Verified public destinations on the existing Recaho site. */
+  /** Internal routes and public destinations. */
   links: {
-    blog: "https://www.recaho.com/m/blog",
-    news: "https://www.recaho.com/s/recaho-news",
-    careers: "https://www.recaho.com/order-menu/career",
-    partner: "https://www.recaho.com/s/book-a-free-demo",
-    privacy: "https://www.recaho.com/s/recaho-privacy-policy",
-    terms: "https://www.recaho.com/s/recaho-terms-and-conditions",
-    refund: "https://www.recaho.com/s/recaho-refund-and-cancellation",
-    shipping: "https://www.recaho.com/s/recaho-shipping-and-delivery-policy",
+    blog: "/blog",
+    news: "/blog",
+    careers: "/careers",
+    partner: "/partner",
+    privacy: "/privacy-policy",
+    terms: "/terms-and-conditions",
+    refund: "/refund-policy",
+    shipping: "/shipping-policy",
+    customers: "/customers",
+    faq: "/faq",
+    locations: "/locations",
   },
   /** Login destination is configured at deploy time (see docs/DEPLOYMENT.md). */
   loginUrl: process.env.NEXT_PUBLIC_LOGIN_URL ?? "https://www.recaho.com/",

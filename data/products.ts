@@ -14,7 +14,9 @@ export type ProductVisual =
   | "reservation"
   | "queue"
   | "token"
-  | "kotperf";
+  | "kotperf"
+  | "captain"
+  | "callcenter";
 
 export type ProductCategoryId =
   | "mind"

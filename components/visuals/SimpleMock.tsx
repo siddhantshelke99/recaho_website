@@ -284,6 +284,40 @@ const configs: Partial<Record<VisualKey, Config>> = {
       { label: "Peak 21:00", value: "18m 30s", percent: 68 },
     ],
   },
+  captain: {
+    title: "Recaho Captain App · Floor",
+    subtitle: "Table-side mobile ordering",
+    stats: [
+      { label: "Active tables", value: "18" },
+      { label: "Orders fired", value: "64" },
+      { label: "Avg. turnaround", value: "22m" },
+    ],
+    columns: ["Table", "Server", "Items", "Status"],
+    rows: [
+      { cells: ["T-4", "Rahul", "4 items"], status: { label: "KOT Fired", tone: "brand" } },
+      { cells: ["T-9", "Pooja", "2 items"], status: { label: "Served", tone: "success" } },
+      { cells: ["T-14", "Rahul", "6 items"], status: { label: "Bill Printed", tone: "warning" } },
+      { cells: ["T-2", "Karan", "3 items"], status: { label: "Taking Order", tone: "muted" } },
+    ],
+    footer: { label: "Network", value: "4G Mobile Sync · Live" },
+  },
+  callcenter: {
+    title: "Recaho Central Call Center",
+    subtitle: "Multi-brand phone order routing",
+    stats: [
+      { label: "Calls today", value: "184" },
+      { label: "Orders booked", value: "156" },
+      { label: "Avg. call time", value: "1m 15s" },
+    ],
+    columns: ["Customer", "Brand", "Nearest Hub", "Status"],
+    rows: [
+      { cells: ["+91 98201...", "Pizza Lab", "Indiranagar"], status: { label: "Dispatched", tone: "success" } },
+      { cells: ["+91 97114...", "Burger Co.", "Koramangala"], status: { label: "Preparing", tone: "warning" } },
+      { cells: ["+91 99450...", "Biryani Box", "Whitefield"], status: { label: "New Order", tone: "brand" } },
+      { cells: ["+91 98102...", "Sweet Tooth", "MG Road"], status: { label: "Delivered", tone: "muted" } },
+    ],
+    footer: { label: "Integration", value: "Caller ID & GPS Outlet Match" },
+  },
 };
 
 export function ProductVisual({ visual, className }: { visual: VisualKey; className?: string }) {

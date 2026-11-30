@@ -265,4 +265,57 @@ export const engagementProducts: Product[] = [
     related: ["kot-performance-dashboard", "pos", "token-management", "recipe-management"],
     ctaHeading: "See the kitchen screen in action",
   },
+  {
+    slug: "call-center",
+    name: "Smart Call Center Ordering",
+    navName: "Call Center",
+    category: "engagement",
+    visual: "callcenter",
+    eyebrow: "Centralized delivery ordering",
+    h1: "Centralized call center ordering for multi-brand and multi-outlet delivery",
+    tagline:
+      "Take phone orders faster with automatic caller ID identification, nearest outlet GPS routing, one-click reorders, and real-time POS dispatch.",
+    metaTitle: "Restaurant Call Center Software | Multi-Outlet Phone Ordering",
+    metaDescription:
+      "Recaho Call Center software centralizes phone order taking for multi-outlet restaurants and cloud kitchens with instant caller ID, outlet mapping, and POS integration.",
+    keywords: ["restaurant call center software", "centralized food ordering system", "multi outlet phone ordering", "cloud kitchen call center"],
+    heroPoints: ["Instant caller identification & address history", "Automatic outlet mapping based on delivery address", "Direct injection into kitchen KDS & dispatch tracking"],
+    overview: {
+      heading: "Handle thousands of delivery calls with zero routing errors",
+      body: [
+        "Running delivery across 10 or 100 outlets creates operational friction when customers call individual store phone lines that are busy or unanswered. Recaho Central Call Center provides a single hotline for your brand or virtual kitchen network.",
+        "When a diner calls, their past order preferences, saved addresses, and loyalty balance appear on the agent's screen before the call is answered. The system automatically recommends the nearest operating kitchen and sends the ticket directly into that branch's POS.",
+      ],
+    },
+    benefits: [
+      { icon: "phone", title: "Instant caller recognition", description: "CTI integration identifies returning guests and displays their favorites and addresses." },
+      { icon: "mapPin", title: "Smart GPS outlet mapping", description: "Orders are auto-assigned to the nearest outlet based on delivery radius and kitchen load." },
+      { icon: "repeat", title: "One-click reorder", description: "Agents can repeat a customer's last order in under 20 seconds." },
+      { icon: "trendingUp", title: "Multi-brand cross-selling", description: "Take orders across multiple virtual brands operating from the same commissary." },
+    ],
+    features: [
+      { title: "CTI & IVR telephony integration", description: "Connects with popular cloud telephony providers (Exotel, Knowlarity, Twilio) for screen pop-ups." },
+      { title: "Universal customer profile", description: "Consolidated view of customer call logs, past order items, and delivery feedback." },
+      { title: "Geo-fenced outlet routing", description: "Pins delivery location and checks polygon delivery zones to select the optimal kitchen." },
+      { title: "Kitchen capacity checks", description: "Prevent store overload by checking live preparation queues before confirming an order." },
+      { title: "Multi-brand menu navigation", description: "Switch between different restaurant concepts without opening separate applications." },
+      { title: "Direct POS & KDS injection", description: "Booked orders fire straight into the outlet's POS and kitchen screens without manual re-punching." },
+      { title: "Live rider assignment & dispatch", description: "Track order status from cooking to rider dispatch and doorstep handover." },
+      { title: "Agent productivity reports", description: "Monitor call handling time, order conversion rate, and revenue generated per call agent." },
+    ],
+    howItWorks: [
+      { title: "Customer calls hotline", description: "Telephony triggers a screen pop showing the caller's name, addresses, and order history." },
+      { title: "Agent builds the basket", description: "Select items or trigger a one-click reorder while applying active outlet discounts." },
+      { title: "System selects kitchen", description: "Delivery address determines the nearest operating branch with available capacity." },
+      { title: "Fires to outlet POS", description: "The store receives the order directly on their KDS and dispatch dashboard." },
+    ],
+    faqs: [
+      { question: "Which cloud telephony systems does Recaho integrate with?", answer: "Recaho integrates with major cloud telephony providers including Exotel, Knowlarity, Ozonetel, and Twilio for seamless caller ID and click-to-call." },
+      { question: "Can one call center team take orders for multiple brands?", answer: "Yes. Recaho is built for multi-brand cloud kitchens and restaurant groups. Agents can cross-sell dishes across distinct brand menus in a single cart." },
+      { question: "What happens if the nearest outlet is out of stock of an item?", answer: "The call center interface shows live item availability across all branches. If a specific ingredient is 86'd at one kitchen, the agent can recommend an alternate dish or select another nearby branch." },
+      { question: "Does the call center handle customer complaints and feedback?", answer: "Yes. Agents can log customer tickets, view past delivery delays, and issue loyalty credits or replacement orders directly from the customer timeline." },
+    ],
+    related: ["online-ordering", "pos", "crm", "kitchen-display-system"],
+    ctaHeading: "Scale your delivery hotline with Recaho Call Center",
+  },
 ];
