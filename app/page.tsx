@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { FAQ } from "@/components/home/FAQ";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { JsonLd } from "@/components/common/JsonLd";
+import { ScrollProgress } from "@/components/motion/ScrollFX";
 import { buildMetadata, softwareApplicationSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -33,6 +34,7 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      <ScrollProgress />
       <Hero />
       <OnlineOrders />
       <Integrations />

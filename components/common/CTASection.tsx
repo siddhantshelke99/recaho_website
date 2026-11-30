@@ -1,4 +1,5 @@
 import { Mail, Phone } from "lucide-react";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { ButtonLink } from "./Button";
 import { Container, Section } from "./Container";
 import { site } from "@/lib/site";
@@ -36,8 +37,11 @@ export function CTASection({
       <Container className="relative">
         <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="eyebrow text-brand-100">{eyebrow}</p>
-            <h2 className="display-2 mt-3 max-w-xl text-white">{heading}</h2>
+            <MaskReveal>
+              <p className="eyebrow text-brand-100">{eyebrow}</p>
+              <h2 className="display-2 mt-3 max-w-xl text-white">{heading}</h2>
+            </MaskReveal>
+            <MaskReveal delay={0.1}>
             <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-white/70">{description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href={primaryHref} size="lg" withArrow>
@@ -47,6 +51,7 @@ export function CTASection({
                 {secondaryLabel}
               </ButtonLink>
             </div>
+            </MaskReveal>
           </div>
           <div className="rounded-[var(--radius-panel)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Talk to sales</p>

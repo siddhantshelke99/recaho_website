@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal, TiltIn } from "@/components/motion/ScrollFX";
 import { ProductVisual } from "@/components/visuals/SimpleMock";
 import { getProduct } from "@/data/catalogue";
 import { cn } from "@/lib/utils";
@@ -27,12 +28,14 @@ export function ProductFamily() {
     <Section id="product-family" className="border-b border-line bg-white">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">The product family</p>
-          <h2 className="display-2 mt-3 text-ink">Five products. Every screen your restaurant runs on.</h2>
-          <p className="lede mt-3">
-            The counter, the kitchen, the kiosk, digital ordering and the AI layer — built on one order record, so what
-            happens on one screen is already visible on the next.
-          </p>
+          <MaskReveal>
+            <p className="eyebrow">The product family</p>
+            <h2 className="display-2 mt-3 text-ink">Five products. Every screen your restaurant runs on.</h2>
+            <p className="lede mt-3">
+              The counter, the kitchen, the kiosk, digital ordering and the AI layer — built on one order record, so what
+              happens on one screen is already visible on the next.
+            </p>
+          </MaskReveal>
         </div>
 
         <div className="mt-9 flex gap-2 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="Recaho products">
@@ -73,7 +76,8 @@ export function ProductFamily() {
           ))}
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-[26px] border border-line bg-sand">
+        <TiltIn className="mt-6">
+        <div className="overflow-hidden rounded-[26px] border border-line bg-sand">
           <AnimatePresence mode="wait">
             <motion.div
               key={product.slug}
@@ -126,6 +130,7 @@ export function ProductFamily() {
             </motion.div>
           </AnimatePresence>
         </div>
+        </TiltIn>
       </Container>
     </Section>
   );

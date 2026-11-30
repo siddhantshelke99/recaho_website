@@ -1,14 +1,15 @@
+import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { AppWindow } from "./AppWindow";
 
 const categories = ["All", "Starters", "Mains", "Breads", "Drinks"];
 const items = [
-  { name: "Butter Chicken", price: "$14.50", tag: "Bestseller" },
-  { name: "Paneer Tikka", price: "$11.00" },
-  { name: "Dal Makhani", price: "$9.50" },
-  { name: "Garlic Naan", price: "$3.20" },
-  { name: "Chicken Biryani", price: "$16.00", tag: "Chef's pick" },
-  { name: "Mango Lassi", price: "$4.80" },
+  { name: "Butter Chicken", price: "$14.50", tag: "Bestseller", image: "/images/menu/butter-chicken.jpg" },
+  { name: "Paneer Tikka", price: "$11.00", image: "/images/menu/paneer-tikka.jpg" },
+  { name: "Dal Makhani", price: "$9.50", image: "/images/menu/dal-makhani.jpg" },
+  { name: "Garlic Naan", price: "$3.20", image: "/images/menu/garlic-naan.jpg" },
+  { name: "Chicken Biryani", price: "$16.00", tag: "Chef's pick", image: "/images/menu/chicken-biryani.jpg" },
+  { name: "Mango Lassi", price: "$4.80", image: "/images/menu/mango-lassi.jpg" },
 ];
 
 const cart = [
@@ -38,7 +39,15 @@ export function PosMock({ className }: { className?: string }) {
           <div className="mt-2.5 grid grid-cols-2 gap-1.5 xs:grid-cols-3">
             {items.map((item) => (
               <div key={item.name} className="rounded-lg border border-line p-2 transition-colors hover:border-brand/40">
-                <div className="mb-1.5 h-10 rounded bg-gradient-to-br from-sand-200 to-sand-300" />
+                <div className="relative mb-1.5 h-10 overflow-hidden rounded bg-sand-200">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="140px"
+                    className="object-cover"
+                  />
+                </div>
                 <p className="truncate text-[0.58rem] font-semibold text-ink">{item.name}</p>
                 <div className="mt-0.5 flex items-center justify-between">
                   <span className="text-[0.58rem] font-medium text-brand">{item.price}</span>

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Globe2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal, Parallax } from "@/components/motion/ScrollFX";
 import { cn } from "@/lib/utils";
 
 type City = { city: string; country: string; tz: string; currency: string; region: string };
@@ -49,12 +50,14 @@ export function GlobalPresence() {
       <Container className="relative">
         <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
+            <MaskReveal>
             <p className="eyebrow">Global presence</p>
             <h2 className="display-2 mt-3 text-ink">From one café to 18+ countries.</h2>
             <p className="lede mt-4 max-w-xl">
               Wherever you open next, Recaho bills in the local currency and time zone — and head office sees every
               outlet live, on one screen.
             </p>
+            </MaskReveal>
 
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
@@ -100,6 +103,7 @@ export function GlobalPresence() {
             </div>
           </div>
 
+          <Parallax distance={16}>
           <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_60px_-50px_rgba(20,22,26,0.55)]">
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div className="flex items-center gap-2">
@@ -172,6 +176,7 @@ export function GlobalPresence() {
               </p>
             </div>
           </div>
+          </Parallax>
         </div>
       </Container>
     </Section>

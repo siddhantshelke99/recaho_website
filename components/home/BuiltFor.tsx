@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal, TiltIn } from "@/components/motion/ScrollFX";
 import { getSolution } from "@/data/solutions";
 import { getProduct } from "@/data/catalogue";
 import { cn } from "@/lib/utils";
@@ -34,15 +35,18 @@ export function BuiltFor() {
     <Section id="solutions" className="border-b border-line bg-white">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Built for every outlet</p>
-          <h2 className="display-2 mt-3 text-ink">Whatever you serve, Recaho fits the way you run.</h2>
-          <p className="lede mt-3">
-            Formats differ in service style, menu complexity and reporting needs. Pick yours to see how Recaho is
-            configured for it.
-          </p>
+          <MaskReveal>
+            <p className="eyebrow">Built for every outlet</p>
+            <h2 className="display-2 mt-3 text-ink">Whatever you serve, Recaho fits the way you run.</h2>
+            <p className="lede mt-3">
+              Formats differ in service style, menu complexity and reporting needs. Pick yours to see how Recaho is
+              configured for it.
+            </p>
+          </MaskReveal>
         </div>
 
-        <ul className="mt-8 flex flex-wrap justify-center gap-2" aria-label="Restaurant formats">
+        <MaskReveal delay={0.1} className="mt-8">
+        <ul className="flex flex-wrap justify-center gap-2" aria-label="Restaurant formats">
           {formats.map((format, index) => (
             <li key={format.slug}>
               <button
@@ -61,8 +65,10 @@ export function BuiltFor() {
             </li>
           ))}
         </ul>
+        </MaskReveal>
 
-        <div className="mt-7 overflow-hidden rounded-[26px] border border-line bg-sand">
+        <TiltIn className="mt-7">
+        <div className="overflow-hidden rounded-[26px] border border-line bg-sand">
           <AnimatePresence mode="wait">
             <motion.div
               key={solution.slug}
@@ -128,6 +134,7 @@ export function BuiltFor() {
             </motion.div>
           </AnimatePresence>
         </div>
+        </TiltIn>
 
         <div className="mt-6 text-center">
           <Link

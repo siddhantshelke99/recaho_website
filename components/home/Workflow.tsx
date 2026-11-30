@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowRight, Check, CircleDot } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { Reveal } from "@/components/common/Reveal";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ButtonLink } from "@/components/common/Button";
 import { workflowSteps } from "@/data/home";
@@ -18,17 +20,20 @@ export function Workflow() {
       <div aria-hidden className="absolute inset-0 grid-lines opacity-50" />
       <Container className="relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="How it works"
-            title="One order, from QR scan to sales report."
-            description="Follow a single order through the platform. Every step below is a capability Recaho already runs in production restaurants."
-          />
+          <MaskReveal>
+            <SectionHeading
+              eyebrow="How it works"
+              title="One order, from QR scan to sales report."
+              description="Follow a single order through the platform. Every step below is a capability Recaho already runs in production restaurants."
+            />
+          </MaskReveal>
           <div className="flex items-center gap-2 text-[0.78rem] text-muted">
             <CircleDot className="size-3.5 text-brand" aria-hidden />
             Step {active + 1} of {workflowSteps.length}
           </div>
         </div>
 
+        <Reveal delay={0.08}>
         <div className="mt-10 grid gap-6 lg:grid-cols-[380px_1fr] lg:gap-10">
           <ol className="relative space-y-0.5" aria-label="Order lifecycle steps">
             {workflowSteps.map((item, index) => {
@@ -154,6 +159,7 @@ export function Workflow() {
             </AnimatePresence>
           </div>
         </div>
+        </Reveal>
       </Container>
     </Section>
   );

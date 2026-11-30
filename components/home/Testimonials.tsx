@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Star, Quote, ShieldCheck, ArrowRight } from "lucide-react";
 import { Container, Section } from "@/components/common/Container";
+import { Reveal } from "@/components/common/Reveal";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ButtonLink } from "@/components/common/Button";
 import { customerTestimonials } from "@/data/customers";
@@ -26,12 +28,14 @@ export function Testimonials() {
       <div aria-hidden className="absolute -left-24 top-10 size-[26rem] rounded-full bg-brand/20 blur-[120px]" />
       <Container className="relative">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-end">
-          <SectionHeading
-            tone="dark"
-            eyebrow="Customer stories"
-            title="Restaurants that run on Recaho stay on it."
-            description="From 150-outlet quick service chains to chef-driven pubs and sweet shop empires, see how hospitality operators cut turnaround times and scale on Recaho."
-          />
+          <MaskReveal>
+            <SectionHeading
+              tone="dark"
+              eyebrow="Customer stories"
+              title="Restaurants that run on Recaho stay on it."
+              description="From 150-outlet quick service chains to chef-driven pubs and sweet shop empires, see how hospitality operators cut turnaround times and scale on Recaho."
+            />
+          </MaskReveal>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
             <div className="flex items-center gap-2 text-white/85">
               <ShieldCheck className="size-4 text-brand-100" aria-hidden />
@@ -59,6 +63,7 @@ export function Testimonials() {
           </div>
         </div>
 
+        <Reveal delay={0.08}>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {customerTestimonials.slice(0, 6).map((testimonial, idx) => (
             <figure
@@ -90,6 +95,7 @@ export function Testimonials() {
             </figure>
           ))}
         </div>
+        </Reveal>
 
         <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
           <p className="text-xs text-white/60">

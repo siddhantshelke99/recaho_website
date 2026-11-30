@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { verifiedBrands } from "@/data/customers";
 
 export function Brands() {
@@ -11,9 +12,11 @@ export function Brands() {
     <Section id="brands" spacing="compact" className="border-b border-line bg-white">
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="max-w-2xl font-display text-[1.45rem] font-bold leading-snug text-ink sm:text-[1.7rem]">
-            From 150-outlet QSR chains to fine dining, brands run on Recaho.
-          </h2>
+          <MaskReveal className="max-w-2xl">
+            <h2 className="font-display text-[1.45rem] font-bold leading-snug text-ink sm:text-[1.7rem]">
+              From 150-outlet QSR chains to fine dining, brands run on Recaho.
+            </h2>
+          </MaskReveal>
           <Link
             href="/customers"
             className="inline-flex shrink-0 items-center gap-1.5 text-[0.82rem] font-semibold text-ink transition-colors hover:text-brand"

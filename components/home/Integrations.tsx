@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { integrationCategories } from "@/data/integrations";
 
 const allItems = integrationCategories.flatMap((category) => category.items);
@@ -10,14 +11,16 @@ export function Integrations() {
     <Section id="integrations" className="border-b border-line bg-sand">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Integrations</p>
-          <h2 className="display-2 mt-3 text-ink">
-            Seamlessly integrated with the platforms your business relies on.
-          </h2>
-          <p className="lede mt-3">
-            From accounting and delivery to payments and messaging, Recaho connects the platforms you already run
-            through one integration layer — no manual re-entry between systems.
-          </p>
+          <MaskReveal>
+            <p className="eyebrow">Integrations</p>
+            <h2 className="display-2 mt-3 text-ink">
+              Seamlessly integrated with the platforms your business relies on.
+            </h2>
+            <p className="lede mt-3">
+              From accounting and delivery to payments and messaging, Recaho connects the platforms you already run
+              through one integration layer — no manual re-entry between systems.
+            </p>
+          </MaskReveal>
         </div>
       </Container>
 
@@ -39,7 +42,8 @@ export function Integrations() {
       </Container>
 
       <Container>
-        <div className="mt-8 grid gap-3 rounded-[22px] border border-line bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+        <MaskReveal delay={0.08} className="mt-8">
+        <div className="grid gap-3 rounded-[22px] border border-line bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <p className="text-[0.92rem] font-semibold text-ink">
               Aggregators, payments, accounting, messaging, compliance and hardware.
@@ -57,6 +61,7 @@ export function Integrations() {
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
+        </MaskReveal>
       </Container>
     </Section>
   );

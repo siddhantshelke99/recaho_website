@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, BookOpen, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal, TiltIn } from "@/components/motion/ScrollFX";
 import { cn } from "@/lib/utils";
 
 type Chapter = {
@@ -77,12 +78,14 @@ export function Catalogue() {
       <Container>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow">The Recaho catalogue</p>
-            <h2 className="display-2 mt-3 text-ink">Every module. Every app. One book.</h2>
-            <p className="lede mt-3">
-              Flip through everything your restaurant runs on with Recaho, from billing at the counter to the display in
-              the kitchen.
-            </p>
+            <MaskReveal>
+              <p className="eyebrow">The Recaho catalogue</p>
+              <h2 className="display-2 mt-3 text-ink">Every module. Every app. One book.</h2>
+              <p className="lede mt-3">
+                Flip through everything your restaurant runs on with Recaho, from billing at the counter to the display in
+                the kitchen.
+              </p>
+            </MaskReveal>
           </div>
           <Link
             href="/products"
@@ -94,7 +97,8 @@ export function Catalogue() {
           </Link>
         </div>
 
-        <div className="mt-9 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_60px_-50px_rgba(20,22,26,0.5)]">
+        <TiltIn className="mt-9">
+        <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_60px_-50px_rgba(20,22,26,0.5)]">
           <div className="grid lg:grid-cols-[260px_1fr]">
             <div className="border-b border-line bg-ink p-5 lg:border-b-0 lg:border-r">
               <p className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-white/45">Contents</p>
@@ -186,6 +190,7 @@ export function Catalogue() {
             </div>
           </div>
         </div>
+        </TiltIn>
       </Container>
     </Section>
   );

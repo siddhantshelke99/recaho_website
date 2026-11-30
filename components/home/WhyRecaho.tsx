@@ -1,5 +1,7 @@
 import { Container, Section } from "@/components/common/Container";
 import { ButtonLink } from "@/components/common/Button";
+import { Reveal } from "@/components/common/Reveal";
+import { MaskReveal } from "@/components/motion/ScrollFX";
 import { whyRecaho } from "@/data/home";
 import { getIcon } from "@/lib/icons";
 
@@ -9,18 +11,21 @@ export function WhyRecaho() {
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow">Why Recaho</p>
-            <h2 className="display-2 mt-3 text-ink">Why restaurants choose Recaho.</h2>
-            <p className="lede mt-3">
-              A restaurant platform is only useful if the whole operation runs on it. These are the capabilities that
-              make that possible.
-            </p>
+            <MaskReveal>
+              <p className="eyebrow">Why Recaho</p>
+              <h2 className="display-2 mt-3 text-ink">Why restaurants choose Recaho.</h2>
+              <p className="lede mt-3">
+                A restaurant platform is only useful if the whole operation runs on it. These are the capabilities that
+                make that possible.
+              </p>
+            </MaskReveal>
           </div>
           <ButtonLink href="/about" variant="secondary" size="md" withArrow className="shrink-0">
             About Recaho
           </ButtonLink>
         </div>
 
+        <Reveal>
         <div className="mt-10 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {whyRecaho.slice(0, 6).map((item, index) => {
             const Icon = getIcon(item.icon);
@@ -57,6 +62,7 @@ export function WhyRecaho() {
             );
           })}
         </div>
+        </Reveal>
       </Container>
     </Section>
   );

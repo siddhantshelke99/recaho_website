@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Radio } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container, Section } from "@/components/common/Container";
+import { MaskReveal, Parallax } from "@/components/motion/ScrollFX";
 import { cn } from "@/lib/utils";
 
 const tabs = ["All", "Preparing", "Food ready", "Dispatched"] as const;
@@ -38,13 +39,16 @@ export function OnlineOrders() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <p className="eyebrow">Online orders · every channel</p>
-            <h2 className="display-2 mt-3 text-ink">One screen for every online order.</h2>
-            <p className="lede mt-4 max-w-xl">
-              Zomato, Swiggy, ONDC, your own ordering site and the counter all land in the same queue. Accept, print the
-              KOT, mark food ready and track every rider — without a tablet per platform.
-            </p>
+            <MaskReveal>
+              <p className="eyebrow">Online orders · every channel</p>
+              <h2 className="display-2 mt-3 text-ink">One screen for every online order.</h2>
+              <p className="lede mt-4 max-w-xl">
+                Zomato, Swiggy, ONDC, your own ordering site and the counter all land in the same queue. Accept, print the
+                KOT, mark food ready and track every rider — without a tablet per platform.
+              </p>
+            </MaskReveal>
 
+            <MaskReveal delay={0.12}>
             <div className="mt-6 flex flex-wrap gap-2">
               {["1 screen for every app", "0 extra counter tablets", "Live menu & status sync"].map((chip) => (
                 <span
@@ -79,9 +83,10 @@ export function OnlineOrders() {
                 See all integrations
               </Link>
             </div>
+            </MaskReveal>
           </div>
 
-          <div className="relative">
+          <Parallax className="relative" distance={20}>
             <div
               aria-hidden
               className="absolute -inset-3 rounded-[28px] border border-line bg-sand/60 sm:-inset-5"
@@ -174,7 +179,7 @@ export function OnlineOrders() {
                 <p className="text-[0.62rem] font-semibold text-ink">One kitchen queue</p>
               </div>
             </div>
-          </div>
+          </Parallax>
         </div>
       </Container>
     </Section>
